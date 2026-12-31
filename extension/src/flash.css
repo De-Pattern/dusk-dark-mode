@@ -1,0 +1,4 @@
+/* Holds the page dark until content.js has read the settings and taken over. */
+@media screen {
+  html:not([data-dusk]) { color-scheme: dark !important; background-color: #161616 !important; }
+}
