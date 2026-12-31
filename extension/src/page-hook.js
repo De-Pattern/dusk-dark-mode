@@ -28,4 +28,10 @@
   ['insertRule', 'deleteRule', 'replace', 'replaceSync'].forEach((n) => wrap(CSSStyleSheet.prototype, n));
   wrap(CSSGroupingRule.prototype, 'insertRule');
   wrap(Element.prototype, 'attachShadow');
+  // `document.adoptedStyleSheets = [...]` replaces the whole list, ours included.
+  for (const proto of [Document.prototype, ShadowRoot.prototype]) {
+    const d = Object.getOwnPropertyDescriptor(proto, 'adoptedStyleSheets');
+    if (!d || !d.set || !d.configurable) continue;
+    Object.defineProperty(proto, 'adoptedStyleSheets', { ...d, set(v) { d.set.call(this, v); ping(); } });
+  }
 })();

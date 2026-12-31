@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tricky</title>
+<link rel="stylesheet" href="http://127.0.0.1:8099/cross.css">
+<style>
+@layer base, ui;
+:root{--background:0 0% 100%;--foreground:222 47% 11%;--card:0 0% 96%;--accent:rgb(37 99 235);--fade:linear-gradient(90deg,#fff,#e0e7ff);--edge:1px solid #ddd;--glow:0 0 0 1px #ccc;--soft:color-mix(in srgb,var(--accent) 12%,white)}
+@layer base{body{margin:0;font:16px/1.5 sans-serif;background:hsl(var(--background));color:hsl(var(--foreground))}}
+@layer ui{.card{background:hsl(var(--card));padding:12px;margin:12px;border:var(--edge)}}
+.fade{background:var(--fade);padding:12px;margin:12px;box-shadow:var(--glow)}
+.soft{background:var(--soft);color:var(--accent);padding:12px;margin:12px}
+.tw{--o:1;background-color:rgb(255 255 255 / var(--o));color:rgb(17 24 39 / var(--o));padding:12px;margin:12px}
+.nest{padding:12px;margin:12px;background:#fff;& b{color:#111}&:hover{background:#eee}}
+.ghost{background:#eee;color:#222;border:1px solid #999;padding:6px 10px}.plain{background:none;border:0}
+.hint{color:#999;background:#fff;padding:4px 12px}
+.hero{background:#fafafa url(/texture.png);padding:20px;color:#222;margin:12px}
+.mask{display:inline-block;width:24px;height:24px;background:#222;-webkit-mask:linear-gradient(#000,#000);mask:linear-gradient(#000,#000)}
+.imp{color:#111!important}#id.imp2{background:#fefefe!important;color:#333!important}
+.clip{background:linear-gradient(90deg,#111,#334);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:28px;font-weight:700;margin:0 12px}
+</style></head><body text="#000000">
+<div class="card">HSL channel variables in a layer</div><div class="fade">Gradient held in a variable</div><div class="soft">color-mix with a variable</div>
+<div class="tw">Alpha held in a variable</div><div class="nest">Nested <b>rules</b></div><button class="ghost">Ghost</button> <button class="ghost plain">Plain after ghost</button>
+<p class="hint">Pale grey hint text</p><div class="cross">Cross-origin sheet</div><div class="hero">Text over a bright texture</div>
+<div id="id" class="imp2">Important rules by id</div><div class="clip">Gradient text</div>
+<div style="background:#fffbe6;color:#5c4400;padding:8px">Inline style</div><div style="--accent:#b00020;color:var(--accent)">Inline variable</div>
+<table bgcolor="ffffff" cellpadding="6"><tr><td bgcolor="#f0f0f0"><font color="navy">Old school table</font></td></tr></table>
+<i class="mask"></i> <svg width="24" height="24" id="icon"><path d="M2 2h20v20H2z"/></svg> <svg width="24" height="24" id="stroke" fill="none" stroke="#111"><path d="M4 4l16 16"/></svg>
+<img id="logo" src="/logo.png" width="60" height="30" alt=""> <img id="photo" src="/photo.png" width="60" height="30" alt="">
+<x-card></x-card><x-closed></x-closed><div id="live"></div><div id="js" class="cssinjs">CSS-in-JS rule</div>
+<script>
+for (const [n,m] of [['x-card','open'],['x-closed','closed']]) customElements.define(n,class extends HTMLElement{constructor(){super();const s=this.attachShadow({mode:m});s.innerHTML='<style>div{background:#fff;color:#222;padding:10px;margin:12px;border:1px solid #ddd}</style><div>Shadow '+m+'</div>'}});
+const st=document.createElement('style');document.head.append(st);
+setTimeout(()=>{st.sheet.insertRule('.cssinjs{background:#fdf2f8;color:#500724;padding:12px;margin:12px}');
+const d=document.createElement('div');d.className='card';d.innerHTML='<span style="color:#333;background:white">Added later</span>';document.getElementById('live').append(d);
+const a=new CSSStyleSheet();a.replaceSync('#live{outline:1px solid #eee;background:#fff}');document.adoptedStyleSheets=[a];},700);
+</script></body></html>

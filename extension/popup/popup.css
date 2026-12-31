@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  --ground: #17161c; --raised: #24222b; --line: #3a3743; --ink: #ece8f0; --soft: #aaa4b5; --sun: #f0a35e;
+  font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { width: 300px; background: var(--ground); color: var(--ink); }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* The sky is the switch: the sun is up when the site is light, down when dark. */
+#sky {
+  position: relative; display: block; width: 100%; height: 108px; border: 0; padding: 0; overflow: hidden;
+  text-align: left; cursor: pointer; color: #1f1a24; background: linear-gradient(#a9c4dc, #f3dcc0);
+}
+#sky::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .45s;
+  background: linear-gradient(#1c1b2b 15%, #4a3350 60%, #b5644c 100%);
+}
+#sun {
+  position: absolute; right: 38px; top: 18px; width: 44px; height: 44px; border-radius: 50%;
+  background: #fffaf0; transition: transform .5s cubic-bezier(.3, .8, .3, 1), background-color .5s;
+}
+#ground { position: absolute; inset: auto 0 0; height: 22px; background: var(--ground); }
+#sky[aria-checked="true"]::before { opacity: 1; }
+#sky[aria-checked="true"] #sun { transform: translateY(46px); background: var(--sun); }
+#sky[aria-checked="true"] { color: var(--ink); }
+.words { position: absolute; left: 16px; top: 18px; width: 190px; display: grid; gap: 2px; }
+#host { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sky:focus-visible { outline-offset: -4px; }
+
+#controls { padding: 0 16px 14px; display: grid; gap: 12px; transition: opacity .2s; }
+#controls.idle { opacity: .45; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0 0 6px; color: var(--soft); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; }
+.seg legend { grid-column: 1 / -1; }
+.seg input, .swatches input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span { display: block; text-align: center; padding: 6px; border: 1px solid var(--line); cursor: pointer; }
+.seg label:first-of-type span { border-radius: 6px 0 0 6px; border-right: 0; }
+.seg label:last-of-type span { border-radius: 0 6px 6px 0; }
+.seg input:checked + span { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.seg input:focus-visible + span, .swatches input:focus-visible + span { outline: 2px solid var(--sun); outline-offset: 2px; }
+.note { color: var(--soft); font-size: 12px; margin-top: -6px; }
+
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.swatches span { display: block; height: 34px; border-radius: 6px; border: 1px solid var(--line); cursor: pointer; font-weight: 600; text-align: center; line-height: 32px; }
+.swatches input:checked + span { border-color: var(--sun); box-shadow: 0 0 0 1px var(--sun); }
+
+.slider { display: grid; grid-template-columns: 1fr auto; }
+.slider output { color: var(--soft); font-variant-numeric: tabular-nums; }
+.slider input { grid-column: 1 / -1; width: 100%; accent-color: var(--sun); margin: 4px 0 0; }
+.slider input:disabled { opacity: .4; }
+
+.wide { padding: 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--raised); cursor: pointer; }
+.wide:hover, #reset:hover { border-color: var(--soft); }
+
+footer { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-top: 1px solid var(--line); }
+.master { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.master input { position: absolute; opacity: 0; }
+.track { width: 30px; height: 18px; border-radius: 9px; background: var(--line); position: relative; }
+.track::after { content: ""; position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transition: transform .15s; }
+.master input:checked + .track { background: #a8602f; }
+.master input:checked + .track::after { transform: translateX(12px); }
+.master input:focus-visible + .track { outline: 2px solid var(--sun); outline-offset: 2px; }
+#reset { background: none; border: 1px solid transparent; border-radius: 6px; padding: 3px 8px; color: var(--soft); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; } }

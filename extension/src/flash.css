@@ -1,4 +1,10 @@
-/* Holds the page dark until content.js has read the settings and taken over. */
+/* Holds the page dark until content.js has read the settings and taken over
+   (it sets data-dusk). Element colors are held by an animation, so if the
+   script never arrives the hold lets go by itself after three seconds. */
 @media screen {
-  html:not([data-dusk]) { color-scheme: dark !important; background-color: #161616 !important; }
+  html:not([data-dusk]) { color-scheme: dark !important; background-color: #161718 !important; }
+  html:not([data-dusk]) :not(img, video, canvas, iframe, svg, svg *, picture) { animation: dusk-hold 3s !important; }
+}
+@keyframes dusk-hold {
+  from, to { background-color: #161718; background-image: none; color: #161718; border-color: #161718; box-shadow: none; }
 }

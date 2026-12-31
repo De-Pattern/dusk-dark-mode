@@ -17,6 +17,7 @@
   let settings = DuskSettings.merge();
   let mode = 'off';          // off | smart | invert | native (the site is already dark)
   let baseColor = { r: 0.08, g: 0.08, b: 0.08, a: 1 };
+  let started = false;       // true once the settings have been read
   let lastError = '';
 
   const newSheet = (text = '') => {
@@ -364,7 +365,8 @@
 
   function* walk(el, below) {
     if (SKIP.test(el.localName) || !el.isConnected) return;
-    if (el.hasAttribute('data-dusk-f')) el.removeAttribute('data-dusk-f');
+    const washed = el.hasAttribute('data-dusk-b');
+    if (!washed && el.hasAttribute('data-dusk-f')) el.removeAttribute('data-dusk-f');
     const cs = getComputedStyle(el);
     if (cs.display === 'none') return;
     stats.checked++;
@@ -397,7 +399,7 @@
         }
       }
     }
-    if (css) { stats.fixed++; yield [el, css]; } else yield null;
+    if (css && !washed) { stats.fixed++; yield [el, css]; } else yield null;
     if (el.localName === 'svg') return;
     const kids = shadowOf(el) ? [...shadowOf(el).children, ...el.children] : el.children;
     for (const k of [...kids]) yield* walk(k, here);
@@ -460,6 +462,9 @@
         const c = C.parse(getComputedStyle(p).backgroundColor);
         if (c && c.a > 0.5) return c;
       }
+      // Below a short page the browser keeps painting the body's color.
+      const body = C.parse(getComputedStyle(document.body).backgroundColor);
+      if (body && body.a > 0.5) return body;
       const scheme = getComputedStyle(root).colorScheme;
       const dark = /dark/.test(scheme) && (!/light/.test(scheme) || matchMedia('(prefers-color-scheme: dark)').matches);
       return dark ? { r: 0.07, g: 0.07, b: 0.07, a: 1 } : { r: 1, g: 1, b: 1, a: 1 };
@@ -475,7 +480,7 @@
 
   // Take our styles off, look at the page as the site made it, put them back.
   function original(fn) {
-    const saved = [...scopes].map((s) => [s, s.adoptedStyleSheets]);
+    const saved = [...scopes].map((s) => [s, [...s.adoptedStyleSheets]]); // copied: the property is a live list
     for (const [s, list] of saved) s.adoptedStyleSheets = [...list.filter((x) => !ours.has(x)), calm];
     try { return fn(); } finally {
       for (const [s, list] of saved) s.adoptedStyleSheets = [...list.filter((x) => x !== calm), calm];
@@ -499,7 +504,7 @@
   let calming = false;
   function calmly(fn) {
     calming = true;
-    fn();
+    try { fn(); } catch (e) { note(e); }
     for (const s of scopes) adoptNow(s);
     getComputedStyle(root).color;
     setTimeout(() => { calming = false; for (const s of scopes) adoptNow(s); }, 60);
@@ -532,8 +537,8 @@
   }
 
   function apply() {
-    if (!settings.on || site().off) return setMode('off');
-    if (site().engine === 'invert') return setMode(isTop ? 'invert' : 'off');
+    if (!settings.on || site().off) return setMode('off', true);
+    if (site().engine === 'invert') return setMode(isTop ? 'invert' : 'off', true);
     if (mode === 'native' && !site().force) return;
     setMode('smart', true);
     if (document.readyState !== 'loading') check();
@@ -567,6 +572,7 @@
     if (S.epoch !== before && document.body) audit(document.body, 700);
   }
   function schedule() {
+    if (mode === 'invert') adoptNow(document); // the page may have replaced the sheet list
     if (scheduled || mode !== 'smart') return;
     scheduled = true;
     if (cost < 6) queueMicrotask(process);
@@ -585,7 +591,7 @@
   };
   let themeTimer = 0;
   const observer = new MutationObserver((list) => {
-    if (!root.hasAttribute('data-dusk')) setAttr(root, 'data-dusk', mode);
+    if (started && !root.hasAttribute('data-dusk')) setAttr(root, 'data-dusk', mode);
     const svgs = new Set();
     for (const m of list) {
       const el = m.target;
@@ -628,7 +634,7 @@
       try { chrome.runtime.sendMessage(message, (r) => resolve(chrome.runtime.lastError ? null : r)); } catch { resolve(null); }
     });
   }
-  function note(e) { lastError = String((e && e.message) || e); }
+  function note(e) { lastError = String((e && e.stack) || e); }
   const status = () => ({ host, mode, on: settings.on, site: site(), stats, pending, lastError });
   function report() { if (isTop) ask({ type: 'state', mode }); }
 
@@ -642,7 +648,7 @@
     settings = DuskSettings.merge(changes.dusk.newValue);
     const key = (s) => JSON.stringify([s.on, s.theme, s.base, s.text, s.images, s.sites[host] || {}]);
     if (key(before) === key(settings)) return;
-    if (JSON.stringify(before.sites[host]) !== JSON.stringify(settings.sites[host]) && mode === 'native') mode = 'off';
+    
     clearTimeout(applyTimer);
     applyTimer = setTimeout(apply, 40);
   });
@@ -664,11 +670,13 @@
   setInterval(() => {
     if (document.hidden) return;
     if (mode === 'smart' && cost < 40) process();
+    else if (mode === 'invert') adoptNow(document);
     else if (mode === 'native') check();
   }, 2000);
 
   DuskSettings.get().then((s) => {
     settings = s;
+    started = true;
     if (settings.on && !site().off && site().engine !== 'invert' && document.readyState === 'loading') beginWait();
     apply();
     if (document.readyState !== 'loading') process();

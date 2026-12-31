@@ -155,11 +155,11 @@ var DuskColor = globalThis.DuskColor || (() => {
        bd  borders land between the two
      Chroma is capped to what the new lightness can hold, so a yellow becomes
      olive instead of clipping into mud. */
-  let P = { base: 0.19, text: 0.92, a: 0, b: 0 };
+  let P = { base: 0.21, text: 0.92, a: 0, b: 0 };
   const configure = (p) => { P = { ...P, ...p }; memo.clear(); };
 
   const mapL = {
-    bg: (L) => Math.min(L, P.base + (1 - L) * 0.6),
+    bg: (L) => Math.min(L, P.base + Math.min((1 - L) * 1.2, 0.04 + (1 - L) * 0.55)),
     fg: (L) => Math.max(L * 0.97, P.text - 0.28 * L),
     bd: (L) => P.base + 0.11 + (1 - L) * 0.35
   };
@@ -203,7 +203,7 @@ var DuskColor = globalThis.DuskColor || (() => {
   function expression(color, role) {
     const f = (n) => +n.toFixed(4);
     const L = {
-      bg: `min(l, ${f(P.base)} + (1 - l) * 0.6)`,
+      bg: `min(l, ${f(P.base)} + min((1 - l) * 1.2, 0.04 + (1 - l) * 0.55))`,
       fg: `max(l * 0.97, ${f(P.text)} - 0.28 * l)`,
       bd: `${f(P.base + 0.11)} + (1 - l) * 0.35`
     }[role];

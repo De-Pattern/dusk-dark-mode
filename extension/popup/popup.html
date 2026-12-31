@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dusk</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <button id="sky" type="button" role="switch" aria-checked="false" aria-labelledby="host state">
+    <span id="sun" aria-hidden="true"></span>
+    <span id="ground" aria-hidden="true"></span>
+    <span class="words"><span id="host">This page</span><span id="state">Checking</span></span>
+  </button>
+
+  <div id="controls">
+    <button id="force" class="wide" type="button" hidden>Recolor it anyway</button>
+
+    <fieldset class="seg" id="engine">
+      <legend>Method for this site</legend>
+      <label><input type="radio" name="engine" value="smart"><span>Recolor</span></label>
+      <label><input type="radio" name="engine" value="invert"><span>Invert</span></label>
+    </fieldset>
+    <p class="note" id="engine-note"></p>
+
+    <fieldset id="themes"><legend>Tone</legend><div class="swatches"></div></fieldset>
+
+    <div class="slider"><label for="base">Background</label><output for="base"></output><input id="base" type="range" min="4" max="32"></div>
+    <div class="slider"><label for="text">Text brightness</label><output for="text"></output><input id="text" type="range" min="78" max="100"></div>
+    <div class="slider"><label for="images">Image brightness</label><output for="images"></output><input id="images" type="range" min="50" max="100" step="5"></div>
+  </div>
+
+  <footer>
+    <label class="master"><input id="on" type="checkbox" role="switch"><span class="track" aria-hidden="true"></span>On for all sites</label>
+    <button id="reset" type="button">Reset look</button>
+  </footer>
+</main>
+<script src="../src/settings.js"></script>
+<script src="../src/color.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

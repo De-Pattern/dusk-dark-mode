@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Repair</title><style>body{background:#fff;color:#222;font:16px sans-serif}.r{padding:12px;margin:12px}.g{background:#6b7280;color:#a3a3a3;padding:12px;margin:12px;opacity:1}.o{color:rgba(0,0,0,.38);padding:12px}</style></head><body>
+<div class="r">Rule edited behind the scenes</div><div class="g">Grey on grey</div><div class="o">Faint translucent text</div><div id="many"></div>
+<script>const r=document.styleSheets[0].cssRules[1];r.style.color;addEventListener('load',()=>setTimeout(()=>{r.style.setProperty('background','#ffffff','important');r.style.setProperty('color','#eeeeee','important');document.querySelector('.r').classList.add('x')},300));
+const m=document.getElementById('many');for(let i=0;i<6000;i++){const p=document.createElement('p');p.style.cssText='color:#444;background:#f'+(i%9)+'f8f8';p.textContent='Row '+i;m.append(p)}</script></body></html>

@@ -3,7 +3,7 @@ var DuskSettings = globalThis.DuskSettings || (() => {
   const DEFAULTS = {
     on: true,          // master switch
     theme: 'graphite', // one of THEMES
-    base: 19,          // lightness of a pure white page after conversion, 0-32
+    base: 21,          // lightness of a pure white page after conversion, 0-32
     text: 92,          // lightness of pure black text after conversion, 75-100
     images: 90,        // image brightness in percent
     sites: {}          // host -> { off, engine: 'smart' | 'invert', force }

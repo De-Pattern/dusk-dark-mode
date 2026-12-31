@@ -1,0 +1,31 @@
+pass  bootstrap: readable text  26 pieces, lowest 6.2:1 (Confirm)
+pass  bootstrap: no bright areas left  0.3% bright pixels, repaired 0 of 50
+pass  bulma: readable text  15 pieces, lowest 5.6:1 (done)
+pass  bulma: no bright areas left  0.3% bright pixels, repaired 0 of 24
+pass  github: readable text  25 pieces, lowest 5.2:1 (Merge)
+pass  github: no bright areas left  0.2% bright pixels, repaired 0 of 32
+pass  tricky: readable text  19 pieces, lowest 6.8:1 (color-mix with a variable)
+pass  tricky: no bright areas left  0.6% bright pixels, repaired 0 of 32
+pass  plain: readable text  5 pieces, lowest 5.3:1 (Go)
+pass  plain: no bright areas left  0.1% bright pixels, repaired 0 of 7
+pass  repair pass rescues text the recoloring missed  repaired 3 of 6006, lowest 4.6:1
+pass  quiet when a 6,000-row page is idle  0.0% of one core
+pass  cascade order kept (plain button has no fill)
+pass  dark logo flipped
+pass  photo not flipped
+pass  style attributes untouched
+pass  hover keeps its own color
+pass  printing stays light
+pass  dark again after printing  false
+pass  turning a site off restores it
+pass  site stays off after reload
+pass  invert method applies
+pass  OLED tone gives pure black  rgb(0, 0, 0)
+pass  already-dark site left alone
+pass  kicks in when that site switches to light
+pass  no white flash while loading  0 bright of 7 frames: 1.00,0.11,0.11,0.07,0.02,0.02,0.02
+pass  popup switches the site off
+pass  popup switches it back on
+pass  no page errors
+
+all passed

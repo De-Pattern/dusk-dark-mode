@@ -320,7 +320,7 @@ var DuskCSS = globalThis.DuskCSS || (() => {
     const text = style.cssText;
     if (!text || !INTERESTING.test(text)) return '';
     const ctx = {
-      clipText: /background-clip:\s*text/.test(text),
+      clipText: /\btext\b/.test(style.getPropertyValue('background-clip')) || /background-clip:\s*text/.test(text),
       masked: /mask(-image)?:[^;]*(url\(|var\(|gradient\()/.test(text)
     };
     let out = '';
